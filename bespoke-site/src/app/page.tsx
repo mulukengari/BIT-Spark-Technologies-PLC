@@ -29,7 +29,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid container">
           <Entrance className="hero-copy" delay={0.08}>
-            <span className="kicker">Technology that works for you</span>
+            <span className="kicker">Smart Technology. Seamless Implementation</span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
                 Your System, Our Spark
               </h1>
