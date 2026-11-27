@@ -7,6 +7,10 @@ import { industrySolutions } from "@/lib/industries";
 import {
   ArrowRight,
   ChevronRight,
+  Cloud,
+  Network,
+  ShieldCheck,
+  Server,
 } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -25,10 +29,13 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid container">
           <Entrance className="hero-copy" delay={0.08}>
-            <span className="kicker">Welcome to BIT Spark Technologies</span>
+            <span className="kicker">Technology with direction</span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                Powering Businesses Through Intelligent Technology
+                Build what&apos;s next.<br />We&apos;ll power it.
               </h1>
+            <p className="hero-intro">
+              We design, connect and protect the technology systems behind ambitious organizations.
+            </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/services">
                 Explore Our Solutions
@@ -39,23 +46,34 @@ export default function Home() {
             </div>
           </Entrance>
           <div className="hero-foundation" aria-hidden="true">
+            <div className="foundation-caption">
+              <span>Live ecosystem</span>
+              <strong>One foundation.<br />Every possibility.</strong>
+            </div>
             <div className="foundation-orbit foundation-orbit-one"></div>
             <div className="foundation-orbit foundation-orbit-two"></div>
             <div className="foundation-core">
-              <span>BIT</span>
-              <strong>SPARK</strong>
+              <span className="foundation-core-mark">BS</span>
+              <strong>BIT SPARK</strong>
             </div>
             <div className="foundation-panel foundation-panel-cloud">
+              <Cloud size={20} />
               <span>Cloud</span>
-              <strong>Ready</strong>
+              <strong>Ready to scale</strong>
             </div>
             <div className="foundation-panel foundation-panel-security">
+              <ShieldCheck size={20} />
               <span>Security</span>
-              <strong>Protected</strong>
+              <strong>Always protected</strong>
             </div>
             <div className="foundation-panel foundation-panel-network">
+              <Network size={20} />
               <span>Network</span>
-              <strong>Connected</strong>
+              <strong>Fully connected</strong>
+            </div>
+            <div className="foundation-status">
+              <Server size={16} />
+              <span><i></i> Systems operational</span>
             </div>
             <div className="foundation-base foundation-base-one"></div>
             <div className="foundation-base foundation-base-two"></div>
