@@ -11,7 +11,7 @@ export default function SolutionsSection() {
       <div className="container">
         <div className="solutions-intro">
           <span className="kicker">Our Solutions</span>
-          <h2 style={{ color: \"#1e293b\", fontSize: \"2xl\", fontWeight: \"700\", marginBottom: \"1rem\" }}>Technology Solutions That Power Your Business</h2>
+          <h2>Technology Solutions That Power Your Business</h2>
           <p>
             From enterprise infrastructure and cloud computing to cybersecurity
             and business automation, BIT Spark Technologies delivers integrated
@@ -19,12 +19,12 @@ export default function SolutionsSection() {
             and scalable IT environments.
           </p>
         </div>
-        <div className="solutions-grid" style={{gap: "1.5rem"}}
+        <div className="solutions-grid" style={{ gap: "1.5rem" }}>
           {solutionCategories.map((category) => {
             return (
               <article
                 className={`solution-card solution-${category.visual}`}
-                style={{ borderRadius: \"lg\", padding: \"1.5rem\", background: \"#fff\", transition: \"transform 0.2s ease, box-shadow 0.2s ease\" }}
+                style={{ borderRadius: "lg", padding: "1.5rem", background: "#fff", transition: "transform 0.2s ease, box-shadow 0.2s ease" }}
                 data-robot-target={category.slug}
                 data-robot-title={category.title}
                 data-robot-tip={category.description}

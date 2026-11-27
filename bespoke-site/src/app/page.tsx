@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import Entrance from "@/components/Entrance";
 import SolutionsSection from "@/components/SolutionsSection";
 import PartnersOverview from "@/components/PartnersOverview";
@@ -24,14 +23,6 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <Image
-          className="hero-background"
-          src="/digital-circuit-background.svg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-        />
         <div className="hero-grid container">
           <Entrance className="hero-copy" delay={0.08}>
             <span className="kicker">Welcome to BIT Spark Technologies</span>
@@ -42,11 +33,33 @@ export default function Home() {
               <Link className="button button-primary" href="/services">
                 Explore Our Solutions
               </Link>
-              <Link className="button button-outline" href="/contact" style={{color: "#63b3e8", border: "2px solid #63b3e8"}}>
+              <Link className="button button-secondary" href="/contact">
                 Contact Us
               </Link>
             </div>
           </Entrance>
+          <div className="hero-foundation" aria-hidden="true">
+            <div className="foundation-orbit foundation-orbit-one"></div>
+            <div className="foundation-orbit foundation-orbit-two"></div>
+            <div className="foundation-core">
+              <span>BIT</span>
+              <strong>SPARK</strong>
+            </div>
+            <div className="foundation-panel foundation-panel-cloud">
+              <span>Cloud</span>
+              <strong>Ready</strong>
+            </div>
+            <div className="foundation-panel foundation-panel-security">
+              <span>Security</span>
+              <strong>Protected</strong>
+            </div>
+            <div className="foundation-panel foundation-panel-network">
+              <span>Network</span>
+              <strong>Connected</strong>
+            </div>
+            <div className="foundation-base foundation-base-one"></div>
+            <div className="foundation-base foundation-base-two"></div>
+          </div>
         </div>
       </section>
 
@@ -66,7 +79,7 @@ export default function Home() {
       <section className="section industries-section" data-robot-target="industries">
         <div className="container">
           <div className="section-heading compact">
-            <div><span className="kicker">Industries</span><h2 style={{ color: \"#1e293b\", fontSize: \"2xl\", fontWeight: \"700\" }}>Solutions shaped for your sector</h2></div>
+            <div><span className="kicker">Industries</span><h2 style={{ color: "#1e293b", fontSize: "2xl", fontWeight: "700" }}>Solutions shaped for your sector</h2></div>
             <Link className="text-link" href="/industries">Explore industries <ArrowRight size={17} /></Link>
           </div>
           <div className="industry-grid">
@@ -89,7 +102,7 @@ export default function Home() {
 
       <section className="cta-section" data-robot-target="quote">
         <div className="container cta-box">
-          <div><span className="kicker">Start a conversation</span><h2 style={{ color: \"rgba(255,255,255,0.9)\", fontSize: \"2xl\", fontWeight: \"700\" }}>Let's Build Your Technology Future.</h2><p>Whether you are modernizing your IT infrastructure, adopting cloud technologies or strengthening your cybersecurity, BIT Spark is ready to help you identify the right technology solutions.</p></div>
+          <div><span className="kicker">Start a conversation</span><h2 style={{ color: "rgba(255,255,255,0.9)", fontSize: "2xl", fontWeight: "700" }}>Let's Build Your Technology Future.</h2><p>Whether you are modernizing your IT infrastructure, adopting cloud technologies or strengthening your cybersecurity, BIT Spark is ready to help you identify the right technology solutions.</p></div>
           <div className="cta-actions"><Link className="button button-primary" href="/contact">Discuss Your Project <ArrowRight size={18} /></Link></div>
         </div>
       </section>
