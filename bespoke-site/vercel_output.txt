@@ -1,0 +1,11 @@
+Vercel CLI 65.14.0
+
+  Directory       D:\programming projects\BITSpark\bespoke-site
+
+Loading teamsÔÇª
+  Team            mulukengari-5508s-projects
+Searching for existing projectsÔÇª
+? Which project? (Use arrow keys)
+> bit-spark-technologies-plc-hffq (linked by git)
+ ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+  Search all projects

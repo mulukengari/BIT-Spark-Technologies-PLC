@@ -1,0 +1,4 @@
+Vercel CLI 65.14.0
+Deploying bit-spark-technologies-plc-hffq
+Error: Invalid vercel.json - should NOT have additional property `domain`. Please remove it.
+View Documentation: https://vercel.com/docs/concepts/projects/project-configuration

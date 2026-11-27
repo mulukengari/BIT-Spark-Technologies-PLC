@@ -35,10 +35,15 @@ export default function Home() {
         <div className="hero-grid container">
           <Entrance className="hero-copy" delay={0.08}>
             <span className="kicker">Welcome to BIT Spark Technologies</span>
-            <h1>Enterprise IT Solutions, Built for Your Business</h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                Powering Businesses Through Intelligent Technology
+              </h1>
             <div className="hero-actions">
               <Link className="button button-primary" href="/services">
                 Explore Our Solutions
+              </Link>
+              <Link className="button button-outline" href="/contact" style={{color: "#63b3e8", border: "2px solid #63b3e8"}}>
+                Contact Us
               </Link>
             </div>
           </Entrance>
@@ -61,7 +66,7 @@ export default function Home() {
       <section className="section industries-section" data-robot-target="industries">
         <div className="container">
           <div className="section-heading compact">
-            <div><span className="kicker">Industries</span><h2>Solutions shaped for your sector</h2></div>
+            <div><span className="kicker">Industries</span><h2 style={{ color: \"#1e293b\", fontSize: \"2xl\", fontWeight: \"700\" }}>Solutions shaped for your sector</h2></div>
             <Link className="text-link" href="/industries">Explore industries <ArrowRight size={17} /></Link>
           </div>
           <div className="industry-grid">
@@ -84,7 +89,7 @@ export default function Home() {
 
       <section className="cta-section" data-robot-target="quote">
         <div className="container cta-box">
-          <div><span className="kicker">Start a conversation</span><h2>Let&apos;s Build Your Technology Future.</h2><p>Whether you are modernizing your IT infrastructure, adopting cloud technologies or strengthening your cybersecurity, BIT Spark is ready to help you identify the right technology solutions.</p></div>
+          <div><span className="kicker">Start a conversation</span><h2 style={{ color: \"rgba(255,255,255,0.9)\", fontSize: \"2xl\", fontWeight: \"700\" }}>Let's Build Your Technology Future.</h2><p>Whether you are modernizing your IT infrastructure, adopting cloud technologies or strengthening your cybersecurity, BIT Spark is ready to help you identify the right technology solutions.</p></div>
           <div className="cta-actions"><Link className="button button-primary" href="/contact">Discuss Your Project <ArrowRight size={18} /></Link></div>
         </div>
       </section>
