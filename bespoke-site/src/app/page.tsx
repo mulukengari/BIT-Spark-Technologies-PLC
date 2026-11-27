@@ -102,7 +102,7 @@ export default function Home() {
 
       <section className="cta-section" data-robot-target="quote">
         <div className="container cta-box">
-          <div><span className="kicker">Start a conversation</span><h2 style={{ color: "rgba(255,255,255,0.9)", fontSize: "2xl", fontWeight: "700" }}>Let's Build Your Technology Future.</h2><p>Whether you are modernizing your IT infrastructure, adopting cloud technologies or strengthening your cybersecurity, BIT Spark is ready to help you identify the right technology solutions.</p></div>
+          <div><span className="kicker">Start a conversation</span><h2 style={{ color: "rgba(255,255,255,0.9)", fontSize: "2xl", fontWeight: "700" }}>Let&apos;s Build Your Technology Future.</h2><p>Whether you are modernizing your IT infrastructure, adopting cloud technologies or strengthening your cybersecurity, BIT Spark is ready to help you identify the right technology solutions.</p></div>
           <div className="cta-actions"><Link className="button button-primary" href="/contact">Discuss Your Project <ArrowRight size={18} /></Link></div>
         </div>
       </section>

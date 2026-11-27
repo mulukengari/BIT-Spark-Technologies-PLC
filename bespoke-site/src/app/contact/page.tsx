@@ -38,9 +38,9 @@ export default function ContactPage() {
               <h3 className="text-lg font-semibold text-navy mb-4">Our Office Location</h3>
               <div id="map" className="h-64 w-full rounded-lg overflow-hidden mt-4"></div>
               <p className="mt-4 text-sm text-foreground/60">
-                Addis Ababa, Ethiopia
+                Lideta Subcity, Woreda 9, Addis Ababa, Ethiopia (approx. house number new somewhere around the area)
                 <br />
-                <a href="https://www.google.com/maps/search/?api=1&query=Addis+Ababa,+Ethiopia" target="_blank" rel="noopener"
+                <a href="https://www.google.com/maps/search/?api=1&query=Lideta+Subcity+Woreda+9+Addis+Ababa" target="_blank" rel="noopener"
                   className="text-electric underline">
                   View on Google Maps
                 </a>
