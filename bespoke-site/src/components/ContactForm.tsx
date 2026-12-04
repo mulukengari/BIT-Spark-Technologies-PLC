@@ -16,7 +16,7 @@ export default function ContactForm() {
         <h2>This demo form did not send your enquiry.</h2>
         <p>
           Please call BIT Spark Technologies at{" "}
-          <a href="tel:+251929316976">+251 929 316 976</a> to get in touch.
+          <a href="tel:+251941162636">+251 941 16 26 36</a> or <a href="tel:+251948177757">+251 948 177 757</a> to get in touch.
         </p>
         <button
           className="button button-primary"

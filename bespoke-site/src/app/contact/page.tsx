@@ -24,7 +24,7 @@ export default function ContactPage() {
             <p>
               General enquiries:
               <br />
-              Telephone: <a href="tel:+251929316976">+251 929 316 976</a>
+              Telephone: <a href="tel:+251941162636">+251 941 16 26 36</a> | <a href="tel:+251948177757">+251 948 177 757</a>
               <br />
               Business hours: Monday–Friday, 8:30 AM–5:30 PM
             </p>

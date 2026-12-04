@@ -205,7 +205,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ],
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+251929316976",
+          telephone: "+251941162636",
           contactType: "customer service",
           availableLanguage: ["English"],
         },
@@ -227,7 +227,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         image: getAbsoluteUrl("/Company%20Logo/Updated%20BST.png"),
         logo: getAbsoluteUrl("/Company%20Logo/Updated%20BST.png"),
         description: SITE_DESCRIPTION,
-        telephone: "+251929316976",
+        telephone: "+251941162636",
         parentOrganization: { "@id": `${SITE_URL}/#organization` },
         serviceType: [
           "IT infrastructure",
