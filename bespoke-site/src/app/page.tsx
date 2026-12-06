@@ -45,39 +45,7 @@ export default function Home() {
               </Link>
             </div>
           </Entrance>
-          <div className="hero-foundation" aria-hidden="true">
-            <div className="foundation-caption">
-              <span>Live ecosystem</span>
-              <strong>One foundation.<br />Every possibility.</strong>
-            </div>
-            <div className="foundation-orbit foundation-orbit-one"></div>
-            <div className="foundation-orbit foundation-orbit-two"></div>
-            <div className="foundation-core">
-              <span className="foundation-core-mark">BS</span>
-              <strong>BIT SPARK</strong>
-            </div>
-            <div className="foundation-panel foundation-panel-cloud">
-              <Cloud size={20} />
-              <span>Cloud</span>
-              <strong>Ready to scale</strong>
-            </div>
-            <div className="foundation-panel foundation-panel-security">
-              <ShieldCheck size={20} />
-              <span>Security</span>
-              <strong>Always protected</strong>
-            </div>
-            <div className="foundation-panel foundation-panel-network">
-              <Network size={20} />
-              <span>Network</span>
-              <strong>Fully connected</strong>
-            </div>
-            <div className="foundation-status">
-              <Server size={16} />
-              <span><i></i> Systems operational</span>
-            </div>
-            <div className="foundation-base foundation-base-one"></div>
-            <div className="foundation-base foundation-base-two"></div>
-          </div>
+          
         </div>
       </section>
 

@@ -1,25 +1,24 @@
 import PageHero from "@/components/PageHero";
-import ProductCatalog from "@/components/ProductCatalog";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata(
-  "Sample Enterprise Hardware Catalog",
-  "Browse sample laptops, servers, networking, wireless, security, and storage products. Verify availability and pricing with BIT Spark before requesting a quote.",
+  "Enterprise Technology Solutions",
+  "BIT Spark Technologies delivers enterprise IT infrastructure, cloud, networking, cybersecurity, software, hardware, and managed support for organizations.",
   "/products",
-  { index: false }
+  { index: true }
 );
 
 export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Technology products"
-        title="Sample enterprise hardware catalog"
-        description="Explore sample business technology products. Inventory, pricing, and availability are not confirmed and must be verified before quotation."
+        eyebrow="Technology solutions"
+        title="Enterprise IT Infrastructure & Solutions"
+        description="Comprehensive enterprise technology solutions including data center, cloud, networking, cybersecurity, and business automation services designed for organizational growth and stability."
       />
-      <section className="content-section" aria-label="Sample technology catalog">
+      <section className="content-section" aria-label="Enterprise technology solutions">
         <div className="container">
-          <ProductCatalog />
+          
         </div>
       </section>
     </>

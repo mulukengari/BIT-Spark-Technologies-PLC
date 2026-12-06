@@ -21,9 +21,11 @@ export default function PageHero({
         </div>
       )}
       <Entrance className="container">
-        <span className="kicker">{eyebrow}</span>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <div className="hero-content">
+          <span className="kicker">{eyebrow}</span>
+          <h1>{title}</h1>
+          <p>{description}</p>
+        </div>
       </Entrance>
     </section>
   );
