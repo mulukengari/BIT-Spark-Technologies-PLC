@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import RobotCompanion from "@/components/RobotCompanion";
 import ScrollReveal from "@/components/ScrollReveal";
 import StructuredData from "@/components/StructuredData";
+import WhatsAppContact from "@/components/WhatsAppContact";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -248,6 +249,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <WhatsAppContact />
         <RobotCompanion />
         <ScrollReveal />
       </body>

@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb">
-  <meta name="description" content="Explore the BITspark Core Partner enterprise technology ecosystem.">
-  <title>BITSpark Core Partner | Technology Overview</title>
+  <meta name="description" content="Explore BIT Spark's integrated enterprise technology domains across network, cloud, data center, security, compute, storage, software, and IT infrastructure.">
+  <link rel="canonical" href="https://bitspark-tech.pro.et/partners">
+  <title>BIT Spark Technology Ecosystem</title>
   <style>
     :root {
       color-scheme: light;
@@ -113,16 +114,13 @@
     .domain[aria-pressed="true"] { border-color: #60a5fa; color: #1d4ed8; background: #eff6ff; box-shadow: 0 0 0 3px rgba(37, 99, 235, .08), 0 8px 18px rgba(37, 99, 235, .11); }
     .domain svg { flex: 0 0 auto; width: 15px; height: 15px; color: #94a3b8; }
     .domain[aria-pressed="true"] svg, .domain:hover svg { color: var(--blue); }
-    .domain:focus-visible, .select-toggle:focus-visible, .domain-option:focus-visible, .benchmark-control:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .domain:focus-visible, .select-toggle:focus-visible, .domain-option:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
     .detail-card { display: flex; flex-direction: column; padding: 21px; }
     .detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid #edf1f6; }
     .selected-label { display: flex; align-items: center; gap: 8px; color: #718096; font-size: 10px; font-weight: 700; }
     .selected-label .live-dot { width: 7px; height: 7px; background: var(--blue); box-shadow: 0 0 0 3px #dbeafe; }
     .selected-title { margin: 9px 0 0; color: #18243a; font-size: 23px; font-weight: 700; letter-spacing: -.04em; }
-    .benchmark-control { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid #e2e8f0; border-radius: 10px; color: #64748b; background: white; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-    .benchmark-control:hover { border-color: #bfdbfe; color: var(--blue); background: #f8fbff; }
-    .benchmark-control svg { width: 15px; height: 15px; }
     .feature-list { display: flex; flex-direction: column; gap: 16px; margin: 20px 0 23px; padding: 0; list-style: none; }
     .feature-list li { display: flex; align-items: flex-start; gap: 10px; color: #475569; font-size: 12px; line-height: 1.55; }
     .check { display: grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; margin-top: 1px; border-radius: 50%; color: var(--blue); background: #eff6ff; }
@@ -130,22 +128,7 @@
     .benchmark { margin-top: auto; padding: 15px; border: 1px solid #e8eef6; border-radius: 12px; background: linear-gradient(140deg, #fbfdff, #f5f8fc); }
     .benchmark-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .benchmark-head h3 { margin: 0; color: #64748b; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
-    .benchmark-live { display: flex; align-items: center; gap: 6px; color: #16a36a; font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-    .benchmark-live .live-dot { width: 6px; height: 6px; background: #22c55e; box-shadow: 0 0 0 3px #dcfce7; }
-    .benchmark.is-paused .benchmark-live { color: #94a3b8; }
-    .benchmark.is-paused .benchmark-live .live-dot { background: #94a3b8; box-shadow: 0 0 0 3px #f1f5f9; }
-    .uptime-label { display: block; margin-top: 14px; color: #94a3b8; font-size: 10px; }
-    .uptime-value { margin-top: 2px; color: #172033; font-size: 28px; font-weight: 730; letter-spacing: -.045em; }
-    .uptime-value span { color: #94a3b8; font-size: 12px; font-weight: 550; letter-spacing: 0; }
-    .uptime-track { height: 5px; margin-top: 11px; overflow: hidden; border-radius: 9px; background: #e2e8f0; }
-    .uptime-track span { display: block; width: 99.99%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60a5fa, #2563eb); }
-
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; padding: 17px 8px; }
-    .metric { padding: 1px 24px; }
-    .metric + .metric { border-left: 1px solid var(--line); }
-    .metric-label { color: #8492a6; font-size: 9px; font-weight: 780; letter-spacing: .12em; text-transform: uppercase; }
-    .metric-value { margin-top: 6px; color: #19253a; font-size: 23px; font-weight: 720; letter-spacing: -.04em; }
-    .metric-value small { margin-left: 4px; color: #8794a6; font-size: 10px; font-weight: 550; letter-spacing: 0; }
+    .planning-list { display: grid; gap: 9px; margin: 12px 0 0; padding-left: 17px; color: #475569; font-size: 11px; line-height: 1.5; }
 
     .selector-card { margin-top: 18px; padding: 20px; }
     .selector-label { display: block; margin-bottom: 11px; color: #546277; font-size: 11px; font-weight: 750; }
@@ -191,11 +174,6 @@
       .hub strong { font-size: 10px; }
       .hub span:last-child { font-size: 6px; }
       .selected-title { font-size: 21px; }
-      .metrics { padding: 15px 3px; }
-      .metric { padding: 1px 10px; }
-      .metric-label { font-size: 8px; letter-spacing: .08em; }
-      .metric-value { font-size: 19px; }
-      .metric-value small { display: block; margin: 2px 0 0; font-size: 9px; }
       .selector-card { padding: 15px; }
       .domain-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -211,9 +189,9 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9.2 6l3.1 6.1 2.4-4.3L20 17.5M7 17.5h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        BITSpark Core Partner
+        BIT Spark Technology Ecosystem
       </div>
-      <div class="topbar-meta"><span class="live-dot"></span> Ecosystem status: Operational</div>
+      <div class="topbar-meta">Enterprise technology domains</div>
     </header>
 
     <section class="page-heading" aria-labelledby="page-title">
@@ -221,7 +199,7 @@
         <span class="eyebrow">Enterprise technology ecosystem</span>
         <h1 id="page-title">Connected technology. Reliable outcomes.</h1>
       </div>
-      <p class="heading-copy">A unified view of the platforms, partnerships, and operational strengths behind your enterprise technology.</p>
+      <p class="heading-copy">Explore the technology domains that can be planned together around your organization's requirements.</p>
     </section>
 
     <section class="dashboard" aria-label="Technology ecosystem dashboard">
@@ -249,7 +227,7 @@
             <div class="hub">
               <span class="hub-mark"><i></i><i></i><i></i></span>
               <strong>BITSpark</strong>
-              <span>Core Partner</span>
+              <span>Technology ecosystem</span>
             </div>
           </div>
 
@@ -286,40 +264,23 @@
             <span class="selected-label"><i class="live-dot"></i><span id="detail-category">Enterprise Connectivity</span></span>
             <h2 class="selected-title" id="selected-title">Network</h2>
           </div>
-          <button class="benchmark-control" id="benchmark-control" type="button" aria-label="Pause live performance benchmarks" title="Pause live performance benchmarks">
-            <svg id="control-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
-          </button>
         </header>
         <ul class="feature-list" id="feature-list">
           <li><span class="check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="feature-one">Enterprise WAN/LAN Optimization &amp; SD-WAN</span></li>
-          <li><span class="check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="feature-two">High-speed routing, automated path selection &amp; mesh layout</span></li>
+          <li><span class="check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="feature-two">Routing, path selection, and network topology planning</span></li>
           <li><span class="check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span id="feature-three">Unified edge-to-core perimeter and micro-segmentation</span></li>
         </ul>
-        <section class="benchmark" id="benchmark" aria-labelledby="benchmark-title">
+        <section class="benchmark" aria-labelledby="planning-title">
           <header class="benchmark-head">
-            <h3 id="benchmark-title">Live Performance Benchmarks</h3>
-            <span class="benchmark-live"><i class="live-dot"></i><span id="benchmark-status">Live</span></span>
+            <h3 id="planning-title">Planning considerations</h3>
           </header>
-          <span class="uptime-label">Uptime Goal</span>
-          <div class="uptime-value" id="uptime-value">99.99<span>%</span></div>
-          <div class="uptime-track" aria-hidden="true"><span></span></div>
+          <ul class="planning-list" id="planning-list">
+            <li>Site and application connectivity</li>
+            <li>Resilience and segmentation</li>
+            <li>Monitoring and network operations</li>
+          </ul>
         </section>
       </aside>
-    </section>
-
-    <section class="card metrics" aria-label="Network performance metrics">
-      <div class="metric">
-        <div class="metric-label">Uptime Goal</div>
-        <div class="metric-value" id="metric-uptime">99.99<small>% availability</small></div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">Latency Avg</div>
-        <div class="metric-value" id="metric-latency">&lt; 5<small>ms</small></div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">Bandwidth</div>
-        <div class="metric-value" id="metric-bandwidth">Multi-Gb</div>
-      </div>
     </section>
 
     <section class="card selector-card" aria-labelledby="selector-label">
@@ -350,10 +311,10 @@
         title: "Network", category: "Enterprise Connectivity",
         features: [
           "Enterprise WAN/LAN Optimization & SD-WAN",
-          "High-speed routing, automated path selection & mesh layout",
+          "Routing, path selection, and network topology planning",
           "Unified edge-to-core perimeter and micro-segmentation"
         ],
-        uptime: "99.99", latency: "&lt; 5", bandwidth: "Multi-Gb"
+        considerations: ["Site and application connectivity", "Resilience and segmentation", "Monitoring and network operations"]
       },
       "cloud-hub": {
         title: "Cloud Hub", category: "Cloud Platform",
@@ -362,7 +323,7 @@
           "Centralized cloud landing zones, identity, and governance",
           "Scalable compute and resilient application services"
         ],
-        uptime: "99.95", latency: "&lt; 10", bandwidth: "Elastic"
+        considerations: ["Workload placement and dependencies", "Identity, security, and governance", "Cloud operations and integration"]
       },
       "data-center": {
         title: "Data Center", category: "Enterprise Infrastructure",
@@ -371,7 +332,7 @@
           "Resilient facilities, power, and environmental controls",
           "Capacity planning and lifecycle-aligned modernization"
         ],
-        uptime: "99.99", latency: "&lt; 2", bandwidth: "100 Gb"
+        considerations: ["Facility and workload requirements", "Capacity, power, and cooling", "Availability and lifecycle planning"]
       },
       security: {
         title: "Security", category: "Cybersecurity & Resilience",
@@ -380,7 +341,7 @@
           "Threat monitoring, response readiness, and clear visibility",
           "Unified perimeter controls and micro-segmentation"
         ],
-        uptime: "99.99", latency: "&lt; 10", bandwidth: "Always-on"
+        considerations: ["Identity and access controls", "Threat visibility and response", "Data protection and recovery"]
       },
       "enterprise-compute": {
         title: "Enterprise Compute", category: "Compute Platforms",
@@ -389,7 +350,7 @@
           "Virtualization and workload orchestration across environments",
           "Lifecycle planning for performance and availability"
         ],
-        uptime: "99.99", latency: "&lt; 5", bandwidth: "High I/O"
+        considerations: ["Workload sizing and consolidation", "Virtualization and integration", "Capacity and lifecycle planning"]
       },
       "enterprise-storage": {
         title: "Enterprise Storage", category: "Data Platforms",
@@ -398,7 +359,7 @@
           "Tiered performance, replication, and data protection",
           "Recovery-ready architecture aligned to retention needs"
         ],
-        uptime: "99.99", latency: "&lt; 3", bandwidth: "Multi-Gb"
+        considerations: ["Capacity and performance", "Retention and data protection", "Recovery and availability"]
       },
       "software-licensing": {
         title: "Software & Licensing", category: "Software Lifecycle",
@@ -407,7 +368,7 @@
           "License visibility, utilization, and renewal coordination",
           "Support for deployment, adoption, and lifecycle planning"
         ],
-        uptime: "99.9", latency: "&lt; 20", bandwidth: "Cloud-ready"
+        considerations: ["Business and user requirements", "Licensing and renewal needs", "Deployment and lifecycle support"]
       },
       "it-infrastructure": {
         title: "IT Infrastructure", category: "Core Technology Services",
@@ -416,7 +377,7 @@
           "Consistent configuration, observability, and management",
           "Planned maintenance and operational support readiness"
         ],
-        uptime: "99.95", latency: "&lt; 10", bandwidth: "Multi-Gb"
+        considerations: ["Existing systems and dependencies", "Monitoring and configuration", "Support and maintenance scope"]
       }
     };
 
@@ -429,18 +390,10 @@
       document.querySelector("#feature-two"),
       document.querySelector("#feature-three")
     ];
-    const metricUptime = document.querySelector("#metric-uptime");
-    const metricLatency = document.querySelector("#metric-latency");
-    const metricBandwidth = document.querySelector("#metric-bandwidth");
-    const uptimeValue = document.querySelector("#uptime-value");
-    const benchmark = document.querySelector("#benchmark");
-    const benchmarkStatus = document.querySelector("#benchmark-status");
-    const benchmarkControl = document.querySelector("#benchmark-control");
-    const controlIcon = document.querySelector("#control-icon");
+    const planningList = document.querySelector("#planning-list");
     const domainToggle = document.querySelector("#domain-toggle");
     const domainOptions = document.querySelector("#domain-options");
     const selectValue = document.querySelector("#select-value");
-    let benchmarksPaused = false;
 
     function selectDomain(id) {
       const domain = domains[id];
@@ -462,10 +415,11 @@
       featureElements.forEach((element, index) => {
         element.textContent = domain.features[index];
       });
-      metricUptime.innerHTML = `${domain.uptime}<small>% availability</small>`;
-      metricLatency.innerHTML = `${domain.latency}<small>ms</small>`;
-      metricBandwidth.textContent = domain.bandwidth;
-      uptimeValue.innerHTML = `${domain.uptime}<span>%</span>`;
+      planningList.replaceChildren(...domain.considerations.map((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        return item;
+      }));
       selectValue.lastElementChild.textContent = domain.title;
 
       detailCard.classList.remove("is-changing");
@@ -481,18 +435,6 @@
       const isExpanded = domainToggle.getAttribute("aria-expanded") === "true";
       domainToggle.setAttribute("aria-expanded", String(!isExpanded));
       domainOptions.hidden = isExpanded;
-    });
-
-    benchmarkControl.addEventListener("click", () => {
-      benchmarksPaused = !benchmarksPaused;
-      benchmark.classList.toggle("is-paused", benchmarksPaused);
-      benchmarkStatus.textContent = benchmarksPaused ? "Paused" : "Live";
-      const label = benchmarksPaused ? "Resume live performance benchmarks" : "Pause live performance benchmarks";
-      benchmarkControl.setAttribute("aria-label", label);
-      benchmarkControl.title = label;
-      controlIcon.innerHTML = benchmarksPaused
-        ? '<path d="m9 5 10 7-10 7V5Z" fill="currentColor"/>'
-        : '<path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>';
     });
 
     selectDomain("network");

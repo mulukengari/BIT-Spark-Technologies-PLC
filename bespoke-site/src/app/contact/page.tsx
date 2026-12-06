@@ -1,12 +1,17 @@
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, SITE_URL, createOrganizationStructuredData, createWebsiteStructuredData, createContactStructuredData } from "@/lib/seo";
 
-export const metadata = createPageMetadata(
-  "Contact",
-  "Contact BIT Spark Technologies about enterprise IT infrastructure, cloud, networking, cybersecurity, software, hardware, and technical support.",
-  "/contact"
-);
+export const metadata = {
+  ...createPageMetadata(
+    "Contact",
+    "Contact BIT Spark Technologies about enterprise IT infrastructure, cloud, networking, cybersecurity, software, hardware, and technical support.",
+    "/contact"
+  ),
+  ...createOrganizationStructuredData(),
+  ...createWebsiteStructuredData(),
+  ...createContactStructuredData(),
+};
 
 export default function ContactPage() {
   return (
@@ -36,9 +41,8 @@ export default function ContactPage() {
           <div className="lg:col-span-2 pt-12">
             <div className="rounded-xl border border-border bg-white p-6">
               <h3 className="text-lg font-semibold text-navy mb-4">Our Office Location</h3>
-              <div id="map" className="h-64 w-full rounded-lg overflow-hidden mt-4"></div>
               <p className="mt-4 text-sm text-foreground/60">
-                Lideta Subcity, Woreda 9, Addis Ababa, Ethiopia (approx. house number new somewhere around the area)
+                Lideta Subcity, Woreda 9, Addis Ababa, Ethiopia
                 <br />
                 <a href="https://www.google.com/maps/search/?api=1&query=Lideta+Subcity+Woreda+9+Addis+Ababa" target="_blank" rel="noopener"
                   className="text-electric underline">

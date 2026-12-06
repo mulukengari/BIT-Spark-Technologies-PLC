@@ -3,120 +3,78 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
-
-const products = [
-  {
-    name: "Enterprise Business Laptop",
-    category: "Laptops",
-    brand: "Sample Brand",
-    spec: "14-inch • 16GB RAM • 512GB SSD",
-  },
-  {
-    name: "Rackmount Business Server",
-    category: "Servers",
-    brand: "Sample Brand",
-    spec: "2U platform • Dual processor ready",
-  },
-  {
-    name: "24-Port Managed Switch",
-    category: "Networking",
-    brand: "Sample Brand",
-    spec: "Layer 3 • Gigabit Ethernet",
-  },
-  {
-    name: "Dual-Band Wireless Access Point",
-    category: "Wireless",
-    brand: "Sample Brand",
-    spec: "Wi-Fi 6 • Enterprise management",
-  },
-  {
-    name: "Enterprise Firewall Appliance",
-    category: "Security",
-    brand: "Sample Brand",
-    spec: "Throughput • VPN • Content filtering",
-  },
-  {
-    name: "1TB NVMe Solid State Drive",
-    category: "Storage",
-    brand: "Sample Brand",
-    spec: "PCIe NVMe • Enterprise workload",
-  },
-];
-
-const categories = [
-  "All",
-  "Laptops",
-  "Servers",
-  "Networking",
-  "Wireless",
-  "Security",
-  "Storage",
-];
+import { productCategories, productTypes } from "@/lib/products";
 
 export default function ProductCatalog() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
-  const filtered = useMemo(
-    () =>
-      products.filter(
-        (product) =>
-          (category === "All" || product.category === category) &&
-          `${product.name} ${product.brand} ${product.spec}`
-            .toLowerCase()
-            .includes(query.toLowerCase())
-      ),
-    [query, category]
-  );
+  const [category, setCategory] = useState("All categories");
+  const [productType, setProductType] = useState("All product types");
+
+  const filtered = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    return productCategories.filter((product) => {
+      const matchesCategory = category === "All categories" || product.title === category;
+      const matchesType = productType === "All product types" || product.productType === productType;
+      const searchableText = `${product.title} ${product.description} ${product.productType}`.toLowerCase();
+      const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
+
+      return matchesCategory && matchesType && matchesQuery;
+    });
+  }, [category, productType, query]);
 
   return (
     <>
-      <h2 className="sr-only">Sample products and catalog filters</h2>
-      <div className="product-filters">
+      <div className="product-filters" aria-label="Product category filters">
         <div className="product-search">
           <Search size={17} aria-hidden="true" />
-          <label className="sr-only" htmlFor="product-search">
-            Search sample products
-          </label>
+          <label className="sr-only" htmlFor="product-search">Search the catalog</label>
           <input
             id="product-search"
+            type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search sample products"
+            placeholder="Category, description or type"
           />
         </div>
         <div className="product-category">
-          <label htmlFor="product-category">Filter by category</label>
-          <select
-            id="product-category"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            {categories.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
+          <label htmlFor="product-category">Category</label>
+          <select id="product-category" value={category} onChange={(event) => setCategory(event.target.value)}>
+            <option>All categories</option>
+            {productCategories.map(({ title }) => <option key={title}>{title}</option>)}
+          </select>
+        </div>
+        <div className="product-category">
+          <label htmlFor="product-type">Product type</label>
+          <select id="product-type" value={productType} onChange={(event) => setProductType(event.target.value)}>
+            <option>All product types</option>
+            {productTypes.map((type) => <option key={type}>{type}</option>)}
           </select>
         </div>
       </div>
+      <p className="catalog-note">
+        Categories are not live inventory. We confirm configuration and availability for each enquiry.
+      </p>
       {filtered.length > 0 ? (
-        <div className="content-grid">
-          {filtered.map((product, index) => (
-            <article className="content-card" key={product.name}>
-              <div className="sample-product-art" aria-hidden="true">
-                SAMPLE PRODUCT {index + 1}
-              </div>
-              <span className="product-category-label">
-                {product.category} • {product.brand}
-              </span>
-              <h3>{product.name}</h3>
-              <p>{product.spec}</p>
-              <Link className="text-link" href="/request-quote">
-                Request a quotation for {product.name} <ArrowRight size={16} aria-hidden="true" />
+        <div className="content-grid product-catalog-grid">
+          {filtered.map(({ id, title, productType: type, description, icon: Icon }) => (
+            <article className="content-card product-card" id={id} key={id}>
+              <div className="product-card-icon"><Icon size={24} aria-hidden="true" /></div>
+              <span className="product-category-label">{type}</span>
+              <h2>{title}</h2>
+              <p>{description}</p>
+              <Link className="text-link" href={`/request-quote?product=${id}`}>
+                Ask about this category <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </article>
           ))}
         </div>
       ) : (
-        <p role="status">No sample products match your search.</p>
+        <div className="catalog-empty" role="status">
+          <h2>No categories match those filters.</h2>
+          <p>Clear a filter or tell us what your organization needs.</p>
+          <Link className="button button-primary" href="/request-quote">Request product sourcing</Link>
+        </div>
       )}
     </>
   );

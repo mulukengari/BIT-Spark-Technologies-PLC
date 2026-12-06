@@ -25,9 +25,7 @@ type Domain = {
   category: string;
   icon: LucideIcon;
   features: [string, string, string];
-  uptime: string;
-  latency: string;
-  bandwidth: string;
+  considerations: [string, string, string];
   accent: string;
 };
 
@@ -39,12 +37,10 @@ const domains: Domain[] = [
     icon: Network,
     features: [
       "Enterprise WAN/LAN Optimization & SD-WAN",
-      "High-speed routing, automated path selection & mesh layout",
+      "Routing, path selection, and network topology planning",
       "Unified edge-to-core perimeter and micro-segmentation",
     ],
-    uptime: "99.99",
-    latency: "< 5",
-    bandwidth: "Multi-Gb",
+    considerations: ["Site and application connectivity", "Resilience and segmentation", "Monitoring and network operations"],
     accent: "#2563eb",
   },
   {
@@ -57,9 +53,7 @@ const domains: Domain[] = [
       "Centralized cloud landing zones, identity, and governance",
       "Scalable compute and resilient application services",
     ],
-    uptime: "99.95",
-    latency: "< 10",
-    bandwidth: "Elastic",
+    considerations: ["Workload placement and dependencies", "Identity, security, and governance", "Cloud operations and integration"],
     accent: "#0891b2",
   },
   {
@@ -72,9 +66,7 @@ const domains: Domain[] = [
       "Resilient facilities, power, and environmental controls",
       "Capacity planning and lifecycle-aligned modernization",
     ],
-    uptime: "99.99",
-    latency: "< 2",
-    bandwidth: "100 Gb",
+    considerations: ["Facility and workload requirements", "Capacity, power, and cooling", "Availability and lifecycle planning"],
     accent: "#7c3aed",
   },
   {
@@ -87,9 +79,7 @@ const domains: Domain[] = [
       "Threat monitoring, response readiness, and clear visibility",
       "Unified perimeter controls and micro-segmentation",
     ],
-    uptime: "99.99",
-    latency: "< 10",
-    bandwidth: "Always-on",
+    considerations: ["Identity and access controls", "Threat visibility and response", "Data protection and recovery"],
     accent: "#e11d48",
   },
   {
@@ -102,9 +92,7 @@ const domains: Domain[] = [
       "Virtualization and workload orchestration across environments",
       "Lifecycle planning for performance and availability",
     ],
-    uptime: "99.99",
-    latency: "< 5",
-    bandwidth: "High I/O",
+    considerations: ["Workload sizing and consolidation", "Virtualization and integration", "Capacity and lifecycle planning"],
     accent: "#d97706",
   },
   {
@@ -117,9 +105,7 @@ const domains: Domain[] = [
       "Tiered performance, replication, and data protection",
       "Recovery-ready architecture aligned to retention needs",
     ],
-    uptime: "99.99",
-    latency: "< 3",
-    bandwidth: "Multi-Gb",
+    considerations: ["Capacity and performance", "Retention and data protection", "Recovery and availability"],
     accent: "#0284c7",
   },
   {
@@ -132,9 +118,7 @@ const domains: Domain[] = [
       "License visibility, utilization, and renewal coordination",
       "Support for deployment, adoption, and lifecycle planning",
     ],
-    uptime: "99.9",
-    latency: "< 20",
-    bandwidth: "Cloud-ready",
+    considerations: ["Business and user requirements", "Licensing and renewal needs", "Deployment and lifecycle support"],
     accent: "#059669",
   },
   {
@@ -147,9 +131,7 @@ const domains: Domain[] = [
       "Consistent configuration, observability, and management",
       "Planned maintenance and operational support readiness",
     ],
-    uptime: "99.95",
-    latency: "< 10",
-    bandwidth: "Multi-Gb",
+    considerations: ["Existing systems and dependencies", "Monitoring and configuration", "Support and maintenance scope"],
     accent: "#4f46e5",
   },
 ];
@@ -179,7 +161,6 @@ const connectorPoints = [
 export default function PartnersOverview({ showIntro = false }: { showIntro?: boolean }) {
   const [selectedId, setSelectedId] = useState("network");
   const [optionsOpen, setOptionsOpen] = useState(true);
-  const [benchmarksPaused, setBenchmarksPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [motionOverride, setMotionOverride] = useState<"system" | "enabled" | "paused">("system");
   const selected = domains.find((domain) => domain.id === selectedId) ?? domains[0];
@@ -208,17 +189,17 @@ export default function PartnersOverview({ showIntro = false }: { showIntro?: bo
     <section
       className={`core-dashboard${motionOverride === "enabled" ? " core-motion-enabled" : ""}${motionOverride === "paused" ? " core-motion-paused" : ""}`}
       data-robot-target="why-bitspark"
-      aria-label="BITSpark Core Partner technology dashboard"
+      aria-label="BIT Spark technology ecosystem dashboard"
       style={dashboardStyle}
     >
       <div className="core-dashboard-container">
         {showIntro && (
           <header className="core-dashboard-heading">
             <span className="core-dashboard-eyebrow">Enterprise technology ecosystem</span>
-            <h2>BITSpark Core Partner</h2>
+            <h2>Interactive technology ecosystem</h2>
             <p>
-              Explore the connected enterprise technology domains and service targets that
-              support your business.
+              Explore the technology domains that can be planned together around your
+              organization&apos;s requirements.
             </p>
           </header>
         )}
@@ -271,7 +252,7 @@ export default function PartnersOverview({ showIntro = false }: { showIntro?: bo
                 <div className="core-hub">
                   <span className="core-hub-mark"><i /><i /><i /></span>
                   <strong>BITSpark</strong>
-                  <span>Core Partner</span>
+                  <span>Technology ecosystem</span>
                 </div>
               </div>
 
@@ -308,20 +289,9 @@ export default function PartnersOverview({ showIntro = false }: { showIntro?: bo
                   {selected.title}
                 </h3>
               </div>
-              <button
-                className="core-benchmark-control"
-                type="button"
-                aria-label={benchmarksPaused ? "Resume benchmark display" : "Pause benchmark display"}
-                title={benchmarksPaused ? "Resume benchmark display" : "Pause benchmark display"}
-                onClick={() => setBenchmarksPaused((paused) => !paused)}
-              >
-                {benchmarksPaused
-                  ? <Play size={15} fill="currentColor" aria-hidden="true" />
-                  : <Pause size={15} aria-hidden="true" />}
-              </button>
             </header>
 
-            <ul className="core-feature-list" key={`features-${selected.id}`}>
+            <ul className="core-feature-list" key={`features-${selected.id}`} aria-label={`${selected.title} capability areas`}>
               {selected.features.map((feature) => (
                 <li key={feature}>
                   <span className="core-check"><Check size={11} strokeWidth={2.2} aria-hidden="true" /></span>
@@ -330,39 +300,16 @@ export default function PartnersOverview({ showIntro = false }: { showIntro?: bo
               ))}
             </ul>
 
-            <section
-              className={`core-benchmark${benchmarksPaused ? " is-paused" : ""}`}
-              key={selected.id}
-              aria-labelledby="benchmark-heading"
-            >
+            <section className="core-benchmark" key={selected.id} aria-labelledby="planning-heading">
               <header className="core-benchmark-heading">
-                <h4 id="benchmark-heading">Performance Benchmarks</h4>
-                <span className={`core-benchmark-status${benchmarksPaused ? " is-paused" : ""}`}>
-                  <i />{benchmarksPaused ? "Paused" : "Target"}
-                </span>
+                <h4 id="planning-heading">Planning considerations</h4>
               </header>
-              <span className="core-uptime-label">Uptime Goal</span>
-              <div className="core-uptime-value" key={`uptime-${selected.id}`}>{selected.uptime}<span>%</span></div>
-              <div className="core-uptime-track" aria-hidden="true"><span /></div>
-              <span className="core-target-note">Illustrative service target</span>
+              <ul className="core-planning-list">
+                {selected.considerations.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </section>
           </aside>
         </div>
-
-        <section className="core-card core-metrics" key={selected.id} aria-label={`${selected.title} performance targets`}>
-          <div className="core-metric">
-            <span className="core-metric-label">Uptime Goal</span>
-            <strong>{selected.uptime}<small>% availability</small></strong>
-          </div>
-          <div className="core-metric">
-            <span className="core-metric-label">Latency Avg</span>
-            <strong>{selected.latency}<small>ms</small></strong>
-          </div>
-          <div className="core-metric">
-            <span className="core-metric-label">Bandwidth</span>
-            <strong>{selected.bandwidth}</strong>
-          </div>
-        </section>
 
         <section className="core-card core-selector" aria-labelledby="core-selector-label">
           <span className="core-selector-label" id="core-selector-label">

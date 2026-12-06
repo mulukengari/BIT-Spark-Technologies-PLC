@@ -1,11 +1,15 @@
 import PageHero from "@/components/PageHero";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, SITE_URL, createOrganizationStructuredData, createWebsiteStructuredData } from "@/lib/seo";
 
-export const metadata = createPageMetadata(
-  "Privacy Policy",
-  "Review how the BIT Spark Technologies website handles information entered into its demo forms, interactive guide, and direct enquiries.",
-  "/privacy"
-);
+export const metadata = {
+  ...createPageMetadata(
+    "Privacy Policy",
+    "Review how the BIT Spark Technologies website handles information entered into its demo forms, interactive guide, and direct enquiries.",
+    "/privacy"
+  ),
+  ...createOrganizationStructuredData(),
+  ...createWebsiteStructuredData(),
+};
 
 export default function Privacy() {
   return (

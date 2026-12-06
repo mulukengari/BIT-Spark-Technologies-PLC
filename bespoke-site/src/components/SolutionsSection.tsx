@@ -1,8 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { solutionCategories } from "@/lib/solutions";
 
 export default function SolutionsSection() {
@@ -24,36 +22,35 @@ export default function SolutionsSection() {
             return (
               <article
                 className={`solution-card solution-${category.visual}`}
-                style={{ borderRadius: "lg", padding: "1.5rem", background: "#fff", transition: "transform 0.2s ease, box-shadow 0.2s ease" }}
                 data-robot-target={category.slug}
                 data-robot-title={category.title}
                 data-robot-tip={category.description}
                 key={category.slug}
               >
-                <div className="solution-art" style={{ borderRadius: "lg", height: "180px", overflow: "hidden", marginBottom: "1.5rem" }}>
+                <div className="solution-art">
                   <Image
                     className="solution-art-image"
                     src={`/servicesImages/${encodeURIComponent(category.image)}`}
                     alt={`${category.title} enterprise IT solutions`}
                     fill
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, 360px"
                   />
                 </div>
-                <div className="solution-card-content" style={{ padding: "0 1rem" }}>
-                  <h3 style={{ color: "#1e293b", fontSize: "xl", fontWeight: "600", marginBottom: "0.5rem" }}>{category.title}</h3>
-                  <p style={{ color: "#64748b", fontSize: "sm", lineHeight: "1.6", marginBottom: "1rem" }}>{category.description}</p>
-                  <ul style={{ listStyle: "none", padding: "0", margin: "0" }}>
-                    {category.services.map((service) => (
-                      <li key={service} style={{ color: "#94a3b8", fontSize: "sm", marginBottom: "0.25rem" }}>
-                        <span style={{ marginRight: "0.25rem" }}>&check;</span>{service}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    className="solution-link"
-                    href={`/services/${category.slug}`}
-                    style={{ display: "inline-block", marginTop: "1rem", color: "#63b3e8", fontWeight: "500", fontSize: "sm" }}
-                  >
+                <div className="solution-card-content">
+                  <h3>{category.title}</h3>
+                  <p className="solution-description">{category.description}</p>
+                  <details className="solution-capabilities">
+                    <summary>
+                      <span>View service areas</span>
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </summary>
+                    <ul>
+                      {category.services.map((service) => (
+                        <li key={service}>{service}</li>
+                      ))}
+                    </ul>
+                  </details>
+                  <Link className="solution-link" href={`/services/${category.slug}`}>
                     Explore {category.title} <ArrowUpRight size={17} aria-hidden="true" />
                   </Link>
                 </div>

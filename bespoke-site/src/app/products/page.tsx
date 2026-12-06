@@ -1,24 +1,28 @@
 import PageHero from "@/components/PageHero";
-import { createPageMetadata } from "@/lib/seo";
+import ProductCatalog from "@/components/ProductCatalog";
+import { createPageMetadata, createOrganizationStructuredData, createWebsiteStructuredData } from "@/lib/seo";
 
-export const metadata = createPageMetadata(
-  "Enterprise Technology Solutions",
-  "BIT Spark Technologies delivers enterprise IT infrastructure, cloud, networking, cybersecurity, software, hardware, and managed support for organizations.",
-  "/products",
-  { index: true }
-);
+export const metadata = {
+  ...createPageMetadata(
+    "Technology catalog",
+    "Browse enterprise technology categories and send a focused enquiry for verified specifications and availability.",
+    "/products"
+  ),
+  ...createOrganizationStructuredData(),
+  ...createWebsiteStructuredData(),
+};
 
 export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Technology solutions"
-        title="Enterprise IT Infrastructure & Solutions"
-        description="Comprehensive enterprise technology solutions including data center, cloud, networking, cybersecurity, and business automation services designed for organizational growth and stability."
+        eyebrow="Catalog"
+        title="Explore enterprise technology categories"
+        description="Search by category or type, then share your requirements for a tailored quotation."
       />
       <section className="content-section" aria-label="Enterprise technology solutions">
         <div className="container">
-          
+          <ProductCatalog />
         </div>
       </section>
     </>

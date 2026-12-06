@@ -27,8 +27,8 @@ export const faqItems: FAQEntry[] = [
       "Post-implementation support options can be defined around service levels, maintenance, monitoring, and incident response.",
   },
   {
-    question: "Is product stock guaranteed?",
+    question: "Do product categories represent live inventory?",
     answer:
-      "No. The current catalog uses sample data and all inventory and availability must be verified before quotation.",
+      "No. The catalog describes technology categories rather than stock. Manufacturer, model, configuration, price, and availability are confirmed for each quotation.",
   },
 ];

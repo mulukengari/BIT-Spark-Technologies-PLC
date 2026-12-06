@@ -2,13 +2,17 @@ import PageHero from "@/components/PageHero";
 import SolutionsSection from "@/components/SolutionsSection";
 import StructuredData from "@/components/StructuredData";
 import { solutionCategories } from "@/lib/solutions";
-import { createPageMetadata, SITE_URL } from "@/lib/seo";
+import { createPageMetadata, SITE_URL, createOrganizationStructuredData, createWebsiteStructuredData } from "@/lib/seo";
 
-export const metadata = createPageMetadata(
-  "Enterprise IT Services",
-  "Explore BIT Spark Technologies services for data centers, cloud and storage, enterprise networking, cybersecurity, business automation, and managed IT support.",
-  "/services"
-);
+export const metadata = {
+  ...createPageMetadata(
+    "Enterprise IT Services",
+    "BIT Spark Technologies enterprise IT services - data centers, cloud and storage, enterprise networking, cybersecurity, business automation, and managed IT support",
+    "/services"
+  ),
+  ...createOrganizationStructuredData(),
+  ...createWebsiteStructuredData(),
+};
 
 export default function ServicesPage() {
   const serviceList = {

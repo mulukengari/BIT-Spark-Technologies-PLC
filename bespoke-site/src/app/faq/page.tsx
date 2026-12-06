@@ -5,7 +5,7 @@ import { createFAQPageStructuredData, createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata(
   "IT Services FAQs",
-  "Find answers about BIT Spark Technologies services, project pricing, existing systems, ongoing IT support, and sample catalog availability.",
+  "Find answers about BIT Spark Technologies services, project pricing, existing systems, ongoing IT support, and product category availability.",
   "/faq"
 );
 

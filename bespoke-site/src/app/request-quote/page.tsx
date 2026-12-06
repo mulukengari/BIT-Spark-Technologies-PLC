@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import PageHero from "@/components/PageHero";
-import QuoteRequestForm from "@/components/QuoteRequestForm";
+import { QuoteRequestFormWithSearchParams } from "@/components/QuoteRequestForm";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata(
@@ -20,7 +21,9 @@ export default function Quote() {
       <section className="content-section" aria-label="Quotation enquiry form">
         <div className="container">
           <h2 className="sr-only">Quotation enquiry form</h2>
-          <QuoteRequestForm />
+          <Suspense fallback={<p role="status">Loading quotation form…</p>}>
+            <QuoteRequestFormWithSearchParams />
+          </Suspense>
         </div>
       </section>
     </>
